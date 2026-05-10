@@ -77,10 +77,6 @@ spec:
           - name: {{ $key }}
             value: {{ $value | quote }}
           {{- end }}
-          {{- if .Values.volume.enabled }}
-          - name: PGDATA
-            value: {{ .Values.volume.mountPath | quote }}
-          {{- end }}
       {{- with .Values.nodeSelector }}
       nodeSelector:
         {{- toYaml . | nindent 8 }}
